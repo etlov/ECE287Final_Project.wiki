@@ -7,14 +7,33 @@ The implementation creates a real-time Gaussian blur effect on a 160x120 image d
 ### Memory Organization
 - The original image is stored in a MIF file with 19,200 entries (160x120 pixels)
 - Each pixel is stored as a 24-bit value (8 bits each for R, G, B)
-- The system uses double buffering to prevent tearing and ensure smooth display
+- The system uses double buffering to ensure it displays smoothly
 
 ### Line Buffer Implementation
-The line buffer module manages pixel neighborhood access required for the blur operation:
-1. Maintains two line buffers (160 pixels each) to store previous rows
-2. Provides access to the 3x3 pixel neighborhood around the current pixel
-3. Handles edge cases by repeating border pixels
-4. Outputs nine pixels for each position: center, four adjacent (left, right, top, bottom), and four diagonal neighbors
+The line buffer module is crucial for our Gaussian Blur operation as it needs 
+to maintain access to the 3x3 neighborhood pixels for our calculation.
+
+## Buffer Structure
+The buffer uses two arrays to store our pixel data, each buffer holding 
+an entire row of pixels which is 160 pixels, and each pixel being 24 bits (8 each for R,G,B).
+
+## Data Flow Process
+As new pixels are read from the memory, they enter the system one at a time. When these pixels
+enter, they come directly from the memory read and are stored into the memory_read row, and 
+stores the top row in line_buffer1 and the row below in line_buffer2.
+
+## Edge Case Handling
+For the edge cases, when it does not have a pixel to a certain direction of it, it uses the 
+current pixels value as a replacement.
+
+## Timing and Synchronization
+This buffer updates each clock cycle, and maintains synchronization using 
+the VGA timing ensuring that the pixel neighborhood is always available.
+
+This line buffer ensures that the gaussian blur filter constantly
+has values to calculate the blur, which allows us to have real-time 
+processing of our image data and switch between the blurred and unblurred
+image.
 
 ### Gaussian Blur Processing
 The gaussian_blur_fsm module implements the blur calculation:
