@@ -1,32 +1,32 @@
 By Benjamin Davis and Evan Love
-## Overview
+# Overview
 The implementation creates a real-time Gaussian blur effect on a 160x120 image displayed through a VGA interface at 640x480 resolution. The system uses a 3x3 kernel for the blur operation and allows switching between the original and blurred image using a hardware button (KEY[3]).
 
-## System Architecture
+# System Architecture
 
-### Memory Organization
+# Memory Organization
 - The original image is stored in a MIF file with 19,200 entries (160x120 pixels)
 - Each pixel is stored as a 24-bit value (8 bits each for R, G, B)
 - The system uses double buffering to ensure it displays smoothly
 
-### Line Buffer Implementation
+# Line Buffer Implementation
 The line buffer module is crucial for our Gaussian Blur operation as it needs 
 to maintain access to the 3x3 neighborhood pixels for our calculation.
 
-## Buffer Structure
+### Buffer Structure
 The buffer uses two arrays to store our pixel data, each buffer holding 
 an entire row of pixels which is 160 pixels, and each pixel being 24 bits (8 each for R,G,B).
 
-## Data Flow Process
+### Data Flow Process
 As new pixels are read from the memory, they enter the system one at a time. When these pixels
 enter, they come directly from the memory read and are stored into the memory_read row, and 
 stores the top row in line_buffer1 and the row below in line_buffer2.
 
-## Edge Case Handling
+### Edge Case Handling
 For the edge cases, when it does not have a pixel to a certain direction of it, it uses the 
 current pixels value as a replacement.
 
-## Timing and Synchronization
+### Timing and Synchronization
 This buffer updates each clock cycle, and maintains synchronization using 
 the VGA timing ensuring that the pixel neighborhood is always available.
 
@@ -35,7 +35,7 @@ has values to calculate the blur, which allows us to have real-time
 processing of our image data and switch between the blurred and unblurred
 image.
 
-### Gaussian Blur Processing
+## Gaussian Blur Processing
 The gaussian_blur_fsm module implements the blur calculation:
 1. Uses a weighted average of the 3x3 pixel neighborhood
 2. Weight distribution:
@@ -47,7 +47,7 @@ The gaussian_blur_fsm module implements the blur calculation:
    - Normalizes result by dividing by 8 (shift right by 3)
    - Clamps values to prevent color overflow (0-255 range)
 
-### Pipeline Stages
+## Pipeline Stages
 The blur operation occurs in two stages:
 1. Stage 1: Weighted sum calculation
    - Accumulates weighted values for each color channel
@@ -56,14 +56,14 @@ The blur operation occurs in two stages:
    - Normalizes the results
    - Generates valid signal for synchronized output
 
-### Display Integration
+## Display Integration
 The system integrates with the VGA display through:
 1. Scaling from 160x120 to 640x480 using PIXEL_VIRTUAL_SIZE of 4
 2. Double buffering to prevent display artifacts
 3. Real-time switching between original and blurred images
 4. Synchronized timing with VGA refresh rate
 
-### Memory Access Pattern
+## Memory Access Pattern
 For each pixel position (x,y):
 1. Calculates memory address: (x/4) + ((y/4) * 160)
 2. Reads 3x3 neighborhood from line buffers
