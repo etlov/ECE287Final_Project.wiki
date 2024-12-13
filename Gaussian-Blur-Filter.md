@@ -103,6 +103,10 @@ The implementation achieves:
 Here is the image before we blur it:
 ![Screenshot_20241213_162112_Gallery](https://github.com/user-attachments/assets/125d1ff2-5e44-4775-b60f-aad42050a387)
 
+And here is the image after we blur it:
+![Screenshot_20241213_162020_Gallery](https://github.com/user-attachments/assets/cb9a947e-05fa-46b4-b4a6-9ff53a2baf60)
+
+
 Below is a link to a video that shows the filter in action.
 
 https://youtube.com/shorts/l7T1CBj3AhU?si=eJ4D9Danj8kH_ipS
