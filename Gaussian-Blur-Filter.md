@@ -100,6 +100,11 @@ The implementation achieves:
 3. Proper color preservation
 4. Stable display output at 640x480 resolution
 
+Below is a link to a video that shows the filter in action.
+
+https://youtube.com/shorts/BUZMgWkEt1c?si=LTurXgEJDVrVymW2
+
+
 ## Limitations
 - Fixed blur kernel size (3x3)
 - Minor image shift due to pipeline delays
