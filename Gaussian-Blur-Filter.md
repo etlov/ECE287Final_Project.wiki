@@ -101,8 +101,11 @@ The implementation achieves:
 4. Stable display output at 640x480 resolution
 
 Here is the image before we blur it:
+
 <img src="https://github.com/user-attachments/assets/125d1ff2-5e44-4775-b60f-aad42050a387" width="500"/>
+
 And here is the image after we blur it:
+
 <img src="https://github.com/user-attachments/assets/cb9a947e-05fa-46b4-b4a6-9ff53a2baf60" width="500"/>
 
 Below is a link to a video that shows the filter in action.
