@@ -100,6 +100,9 @@ The implementation achieves:
 3. Proper color preservation
 4. Stable display output at 640x480 resolution
 
+Here is the image before we blur it:
+![Screenshot_20241213_162112_Gallery](https://github.com/user-attachments/assets/125d1ff2-5e44-4775-b60f-aad42050a387)
+
 Below is a link to a video that shows the filter in action.
 
 https://youtube.com/shorts/l7T1CBj3AhU?si=eJ4D9Danj8kH_ipS
